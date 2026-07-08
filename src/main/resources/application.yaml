@@ -1,3 +1,12 @@
+info:
+  app:
+    name: api-blog
+    description: Backend API for Chinto blog
+    version: 0.0.1
+
 spring:
   application:
     name: api-blog
+
+  profiles:
+    include: h2,management

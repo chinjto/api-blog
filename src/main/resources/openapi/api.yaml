@@ -1,0 +1,42 @@
+openapi: 3.1.0
+info:
+  title: api-blog
+  version: 0.0.1
+  description: Backend API for Chinto blog
+
+servers:
+  - url: http://localhost:8080
+
+paths:
+  /articles:
+    get:
+      operationId: findArticles
+      tags:
+        - Articles
+      responses:
+        '200':
+          description: Articles found
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ArticleSummary'
+
+components:
+  schemas:
+    ArticleSummary:
+      type: object
+      required:
+        - slug
+        - title
+      properties:
+        slug:
+          type: string
+          example: hello-world
+        title:
+          type: string
+          example: Hello world
+        summary:
+          type: string
+          example: First article on the blog

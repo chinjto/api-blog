@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: api-blog-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: api-blog
+      POSTGRES_USER: api-blog
+      POSTGRES_PASSWORD: api-blog
+#    volumes:
+#      - api-blog-postgres-data:/var/lib/postgresql/data
+
+#volumes:
+#  api-blog-postgres-data:
